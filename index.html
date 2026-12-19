@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You’re invited to Simwon’s New Year’s party.</title>
+  <style>
+    :root {
+      --bg: #0c1018;
+      --paper: #f6efe2;
+      --ink: #1e232d;
+      --muted: #5f6672;
+      --gold: #d4af5a;
+      --gold-dark: #9c792d;
+      --envelope: #172030;
+      --envelope-dark: #101723;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #1d273b 0%, var(--bg) 70%);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font-family: system-ui, -apple-system, sans-serif;
+      border: 1px solid rgba(212, 175, 90, 0.45);
+      background: rgba(23, 32, 48, 0.9);
+      color: #f6efe2;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button:hover { background: #26344d; }
+
+    .stage {
+      width: 100%;
+      max-width: 640px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .envelope-wrap {
+      perspective: 1200px;
+      cursor: pointer;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .envelope-wrap.hidden {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.96);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .envelope {
+      background: linear-gradient(160deg, var(--envelope), var(--envelope-dark));
+      border: 1px solid rgba(212, 175, 90, 0.45);
+      border-radius: 18px;
+      padding: 56px 28px;
+      text-align: center;
+      color: var(--paper);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .seal {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f0d58c, var(--gold-dark));
+      color: #161920;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 10px 25px rgba(212, 175, 90, 0.35);
+      transition: transform 0.5s ease;
+    }
+
+    .envelope-wrap.opening .seal {
+      transform: scale(1.25) rotate(18deg);
+    }
+
+    .letter {
+      display: none;
+      background: var(--paper);
+      border: 2px solid rgba(212, 175, 90, 0.7);
+      border-radius: 18px;
+      padding: 40px 32px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+      animation: rise 0.75s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+    }
+
+    .letter.show { display: block; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(42px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      font-family: system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.15;
+    }
+
+    .message {
+      font-size: 17px;
+      line-height: 1.7;
+      margin: 0 0 24px;
+    }
+
+    .details {
+      border-top: 1px solid rgba(30, 35, 45, 0.16);
+      border-bottom: 1px solid rgba(30, 35, 45, 0.16);
+      padding: 18px 0;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 10px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+    }
+
+    .details strong { color: var(--gold-dark); }
+
+    .signoff {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    dialog {
+      border: 1px solid rgba(212, 175, 90, 0.4);
+      border-radius: 16px;
+      background: #141c2b;
+      color: var(--paper);
+      width: min(460px, 92vw);
+      padding: 22px;
+    }
+
+    dialog label {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      margin: 12px 0 4px;
+      color: #d7ccb5;
+    }
+
+    dialog input, dialog textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0d131d;
+      color: #fff;
+      padding: 10px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .dialog-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <div class="topbar">
+    <button id="editBtn" type="button">Edit Undangan</button>
+  </div>
+
+  <main class="stage">
+    <div id="envelopeWrap" class="envelope-wrap" title="Klik untuk membuka surat">
+      <section class="envelope">
+        <div class="seal">2027</div>
+        <p class="eyebrow">Ada surat buat kamu</p>
+        <p style="margin:0; font-size:17px;">Tap amplopnya buat buka undangan malam tahun baru.</p>
+      </section>
+    </div>
+
+    <article id="letter" class="letter">
+      <div class="eyebrow" id="guestLine">Buat kamu</div>
+      <h1 id="titleText">You’re invited to Simwon’s New Year’s party.</h1>
+      <p class="message" id="bodyText">
+        Jarang-jarang nih tutup tahun bareng. Mampir ya ke rumah buat ngobrol santai, makan-makan, terus hitung mundur bareng masuk 2027.
+      </p>
+      <div class="details">
+        <div><strong>Kapan:</strong> <span id="whenText">31 Desember 2026, mulai jam 20.00 WIB</span></div>
+        <div><strong>Di mana:</strong> <span id="whereText">Kediaman Simwon</span></div>
+        <div><strong>Dress code:</strong> <span id="dressText">Santai aja, yang penting nyaman</span></div>
+        <div><strong>Catatan:</strong> <span id="noteText">Kalau mau bawa camilan atau minuman favorit, gas aja.</span></div>
+      </div>
+      <p class="signoff" id="signText">Ditunggu ya, Simwon.</p>
+    </article>
+  </main>
+
+  <dialog id="editDialog">
+    <form method="dialog" id="editForm">
+      <h3 style="margin:0 0 6px;">Edit Undangan</h3>
+      <label>Untuk siapa</label>
+      <input id="fGuest" />
+      <label>Isi ajakan</label>
+      <textarea id="fBody" rows="3"></textarea>
+      <label>Waktu</label>
+      <input id="fWhen" />
+      <label>Lokasi</label>
+      <input id="fWhere" />
+      <label>Dress code</label>
+      <input id="fDress" />
+      <label>Catatan</label>
+      <input id="fNote" />
+      <div class="dialog-actions">
+        <button type="button" id="copyLinkBtn">Salin Tautan Undangan</button>
+        <button type="button" id="closeDialogBtn">Batal</button>
+        <button type="submit" id="saveBtn">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const fields = {
+      guest: "guestLine",
+      body: "bodyText",
+      when: "whenText",
+      where: "whereText",
+      dress: "dressText",
+      note: "noteText"
+    };
+
+    const params = new URLSearchParams(location.search);
+    Object.entries(fields).forEach(([key, id]) => {
+      const val = params.get(key);
+      if (val) document.getElementById(id).textContent = val;
+    });
+
+    const envelopeWrap = document.getElementById("envelopeWrap");
+    const letter = document.getElementById("letter");
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    }
+    addEventListener("resize", resize);
+    resize();
+
+    let particles = [];
+    function spawnFireworks() {
+      const colors = ["#f5d77f", "#d4af5a", "#fff3cc", "#8ec5fc"];
+      for (let b = 0; b < 4; b++) {
+        const cx = canvas.width * (0.2 + Math.random() * 0.6);
+        const cy = canvas.height * (0.2 + Math.random() * 0.35);
+        for (let i = 0; i < 36; i++) {
+          const angle = (Math.PI * 2 * i) / 36;
+          const speed = 2 + Math.random() * 4.5;
+          particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.alpha *= 0.965;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    envelopeWrap.addEventListener("click", () => {
+      envelopeWrap.classList.add("opening");
+      spawnFireworks();
+      setTimeout(() => {
+        envelopeWrap.classList.add("hidden");
+        letter.classList.add("show");
+      }, 420);
+    });
+
+    const dialog = document.getElementById("editDialog");
+    document.getElementById("editBtn").addEventListener("click", () => {
+      document.getElementById("fGuest").value = document.getElementById("guestLine").textContent;
+      document.getElementById("fBody").value = document.getElementById("bodyText").textContent.trim();
+      document.getElementById("fWhen").value = document.getElementById("whenText").textContent;
+      document.getElementById("fWhere").value = document.getElementById("whereText").textContent;
+      document.getElementById("fDress").value = document.getElementById("dressText").textContent;
+      document.getElementById("fNote").value = document.getElementById("noteText").textContent;
+      dialog.showModal();
+    });
+
+    document.getElementById("closeDialogBtn").addEventListener("click", () => dialog.close());
+
+    document.getElementById("editForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("guestLine").textContent = document.getElementById("fGuest").value || "Buat kamu";
+      document.getElementById("bodyText").textContent = document.getElementById("fBody").value;
+      document.getElementById("whenText").textContent = document.getElementById("fWhen").value;
+      document.getElementById("whereText").textContent = document.getElementById("fWhere").value;
+      document.getElementById("dressText").textContent = document.getElementById("fDress").value;
+      document.getElementById("noteText").textContent = document.getElementById("fNote").value;
+      dialog.close();
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const url = new URL(location.href);
+      url.searchParams.set("guest", document.getElementById("fGuest").value);
+      url.searchParams.set("body", document.getElementById("fBody").value);
+      url.searchParams.set("when", document.getElementById("fWhen").value);
+      url.searchParams.set("where", document.getElementById("fWhere").value);
+      url.searchParams.set("dress", document.getElementById("fDress").value);
+      url.searchParams.set("note", document.getElementById("fNote").value);
+      await navigator.clipboard.writeText(url.toString());
+      alert("Tautan undangan disalin.");
+    });
+  </script>
+</body>
+</html>
