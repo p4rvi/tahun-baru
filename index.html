@@ -1,374 +1,747 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>You’re invited to Simwon’s New Year’s party.</title>
-  <style>
-    :root {
-      --bg: #0c1018;
-      --paper: #f6efe2;
-      --ink: #1e232d;
-      --muted: #5f6672;
-      --gold: #d4af5a;
-      --gold-dark: #9c792d;
-      --envelope: #172030;
-      --envelope-dark: #101723;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pesta Tahun Baru 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cinzel & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti for Fireworks & Sparkles -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-    * { box-sizing: border-box; }
+    <style>
+        :root {
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa821c;
+            --navy-deep: #090d16;
+            --navy-card: #111827;
+            --paper-cream: #fcf9f2;
+        }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Georgia, "Times New Roman", serif;
-      background: radial-gradient(circle at top, #1d273b 0%, var(--bg) 70%);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      overflow-x: hidden;
-    }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--navy-deep);
+            color: #f8fafc;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
 
-    #fireworks {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-    }
+        .font-serif-title {
+            font-family: 'Cinzel', serif;
+        }
 
-    .topbar {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 30;
-      display: flex;
-      gap: 8px;
-    }
+        .font-serif-body {
+            font-family: 'Playfair Display', serif;
+        }
 
-    button {
-      font-family: system-ui, -apple-system, sans-serif;
-      border: 1px solid rgba(212, 175, 90, 0.45);
-      background: rgba(23, 32, 48, 0.9);
-      color: #f6efe2;
-      padding: 9px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 13px;
-    }
+        /* Ambient Starry Background */
+        .stars-bg {
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #f3e5ab, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 40px, #d4af37, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 230px 80px, #f3e5ab, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 250px 250px;
+            animation: twinkle 8s infinite alternate;
+        }
 
-    button:hover { background: #26344d; }
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 0.9; }
+        }
 
-    .stage {
-      width: 100%;
-      max-width: 640px;
-      position: relative;
-      z-index: 10;
-    }
+        /* Envelope Styling & 3D Perspective */
+        .envelope-wrapper {
+            perspective: 1200px;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
 
-    .envelope-wrap {
-      perspective: 1200px;
-      cursor: pointer;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
+        .envelope-container {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(135deg, #162033 0%, #0d1320 100%);
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
 
-    .envelope-wrap.hidden {
-      opacity: 0;
-      transform: translateY(-20px) scale(0.96);
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
-    }
+        @media (min-width: 640px) {
+            .envelope-container {
+                width: 420px;
+                height: 280px;
+            }
+        }
 
-    .envelope {
-      background: linear-gradient(160deg, var(--envelope), var(--envelope-dark));
-      border: 1px solid rgba(212, 175, 90, 0.45);
-      border-radius: 18px;
-      padding: 56px 28px;
-      text-align: center;
-      color: var(--paper);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      position: relative;
-    }
+        .envelope-container:hover:not(.opened) {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 0 0 40px rgba(212, 175, 55, 0.3);
+        }
 
-    .seal {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #f0d58c, var(--gold-dark));
-      color: #161920;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 18px;
-      box-shadow: 0 10px 25px rgba(212, 175, 90, 0.35);
-      transition: transform 0.5s ease;
-    }
+        /* Envelope Flaps */
+        .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, #1e293b 0%, #111827 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 30;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
 
-    .envelope-wrap.opening .seal {
-      transform: scale(1.25) rotate(18deg);
-    }
+        .flap-top::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.4) 100%);
+            clip-path: polygon(0 0, 50% 98%, 100% 0, 100% 2%, 50% 100%, 0 2%);
+        }
 
-    .letter {
-      display: none;
-      background: var(--paper);
-      border: 2px solid rgba(212, 175, 90, 0.7);
-      border-radius: 18px;
-      padding: 40px 32px;
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
-      animation: rise 0.75s cubic-bezier(0.2, 0.85, 0.25, 1) both;
-    }
+        .flap-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, #131c2e 0%, #182338 100%);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            z-index: 20;
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+        }
 
-    .letter.show { display: block; }
+        .flap-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(270deg, #131c2e 0%, #182338 100%);
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+            z-index: 20;
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
 
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(42px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+        .flap-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            background: linear-gradient(0deg, #0f172a 0%, #1a253a 100%);
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            z-index: 25;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.4);
+        }
 
-    .eyebrow {
-      font-family: system-ui, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 12px;
-      color: var(--gold-dark);
-      margin-bottom: 10px;
-    }
+        /* Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #f5d061 0%, #d4af37 45%, #8f6b14 90%, #6b4e09 100%);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s ease, opacity 0.4s ease;
+            border: 2px dashed rgba(107, 78, 9, 0.5);
+        }
 
-    h1 {
-      margin: 0 0 18px;
-      font-size: clamp(28px, 5vw, 40px);
-      line-height: 1.15;
-    }
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(107, 78, 9, 0.6);
+        }
 
-    .message {
-      font-size: 17px;
-      line-height: 1.7;
-      margin: 0 0 24px;
-    }
+        .envelope-container:hover:not(.opened) .wax-seal {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
 
-    .details {
-      border-top: 1px solid rgba(30, 35, 45, 0.16);
-      border-bottom: 1px solid rgba(30, 35, 45, 0.16);
-      padding: 18px 0;
-      margin-bottom: 22px;
-      display: grid;
-      gap: 10px;
-      font-family: system-ui, sans-serif;
-      font-size: 14px;
-    }
+        /* Mini Letter inside Envelope before full expansion */
+        .letter-peek {
+            position: absolute;
+            bottom: 10px;
+            left: 5%;
+            width: 90%;
+            height: 85%;
+            background-color: var(--paper-cream);
+            border-radius: 8px;
+            z-index: 10;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+        }
 
-    .details strong { color: var(--gold-dark); }
+        /* Opened Envelope States */
+        .envelope-container.opened .flap-top {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
 
-    .signoff {
-      font-style: italic;
-      color: var(--muted);
-      margin: 0;
-    }
+        .envelope-container.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.4);
+            pointer-events: none;
+        }
 
-    dialog {
-      border: 1px solid rgba(212, 175, 90, 0.4);
-      border-radius: 16px;
-      background: #141c2b;
-      color: var(--paper);
-      width: min(460px, 92vw);
-      padding: 22px;
-    }
+        .envelope-container.opened .letter-peek {
+            transform: translateY(-110px);
+        }
 
-    dialog label {
-      display: block;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      margin: 12px 0 4px;
-      color: #d7ccb5;
-    }
+        /* Textured Cream Letter Paper */
+        .letter-paper {
+            background-color: #fcf9f2;
+            background-image: 
+                radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(243,234,216,0.4));
+            background-size: 20px 20px, 100% 100%;
+            color: #1e293b;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 55, 0.4);
+        }
 
-    dialog input, dialog textarea {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: #0d131d;
-      color: #fff;
-      padding: 10px;
-      font-family: system-ui, sans-serif;
-    }
+        .gold-border-frame {
+            border: 1.5px solid rgba(180, 138, 40, 0.45);
+            position: relative;
+        }
 
-    .dialog-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-  </style>
+        .gold-border-frame::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 0.5px solid rgba(180, 138, 40, 0.3);
+            pointer-events: none;
+        }
+
+        /* Smooth Reveal Animation for Full Letter */
+        @keyframes slideUpReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-letter-reveal {
+            animation: slideUpReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Pulse Glow for CTA */
+        @keyframes subtlePulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.25); }
+            50% { box-shadow: 0 0 25px rgba(212, 175, 55, 0.55); }
+        }
+        .glow-gold {
+            animation: subtlePulse 3s infinite;
+        }
+    </style>
 </head>
-<body>
-  <canvas id="fireworks"></canvas>
+<body class="min-h-screen flex flex-col items-center justify-center relative stars-bg selection:bg-amber-500/30 selection:text-amber-200">
 
-  <div class="topbar">
-    <button id="editBtn" type="button">Edit Undangan</button>
-  </div>
+    <!-- Ambient Radial Glow -->
+    <div class="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.08)_0%,rgba(9,13,22,0.95)_75%)] z-0"></div>
 
-  <main class="stage">
-    <div id="envelopeWrap" class="envelope-wrap" title="Klik untuk membuka surat">
-      <section class="envelope">
-        <div class="seal">2027</div>
-        <p class="eyebrow">Ada surat buat kamu</p>
-        <p style="margin:0; font-size:17px;">Tap amplopnya buat buka undangan malam tahun baru.</p>
-      </section>
+    <!-- Top Subtle Controls (Edit & Reset) -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="btn-close-letter" onclick="closeLetter()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-amber-200/80 hover:text-amber-200 border border-amber-500/30 text-xs backdrop-blur-md transition-all shadow-lg" title="Tutup kembali ke amplop">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span>Tutup Surat</span>
+        </button>
+        <button id="btn-open-editor" onclick="openEditorModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-amber-200/80 hover:text-amber-200 border border-amber-500/30 text-xs backdrop-blur-md transition-all shadow-lg" title="Sesuaikan isi undangan">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            <span>Edit Undangan</span>
+        </button>
     </div>
 
-    <article id="letter" class="letter">
-      <div class="eyebrow" id="guestLine">Buat kamu</div>
-      <h1 id="titleText">You’re invited to Simwon’s New Year’s party.</h1>
-      <p class="message" id="bodyText">
-        Jarang-jarang nih tutup tahun bareng. Mampir ya ke rumah buat ngobrol santai, makan-makan, terus hitung mundur bareng masuk 2027.
-      </p>
-      <div class="details">
-        <div><strong>Kapan:</strong> <span id="whenText">31 Desember 2026, mulai jam 20.00 WIB</span></div>
-        <div><strong>Di mana:</strong> <span id="whereText">Kediaman Simwon</span></div>
-        <div><strong>Dress code:</strong> <span id="dressText">Santai aja, yang penting nyaman</span></div>
-        <div><strong>Catatan:</strong> <span id="noteText">Kalau mau bawa camilan atau minuman favorit, gas aja.</span></div>
-      </div>
-      <p class="signoff" id="signText">Ditunggu ya, Simwon.</p>
-    </article>
-  </main>
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-slate-900/95 border border-amber-400/50 text-amber-100 px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-sm backdrop-blur-md">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+            <span id="toast-message">Pesan notifikasi</span>
+        </div>
+    </div>
 
-  <dialog id="editDialog">
-    <form method="dialog" id="editForm">
-      <h3 style="margin:0 0 6px;">Edit Undangan</h3>
-      <label>Untuk siapa</label>
-      <input id="fGuest" />
-      <label>Isi ajakan</label>
-      <textarea id="fBody" rows="3"></textarea>
-      <label>Waktu</label>
-      <input id="fWhen" />
-      <label>Lokasi</label>
-      <input id="fWhere" />
-      <label>Dress code</label>
-      <input id="fDress" />
-      <label>Catatan</label>
-      <input id="fNote" />
-      <div class="dialog-actions">
-        <button type="button" id="copyLinkBtn">Salin Tautan Undangan</button>
-        <button type="button" id="closeDialogBtn">Batal</button>
-        <button type="submit" id="saveBtn">Simpan</button>
-      </div>
-    </form>
-  </dialog>
+    <!-- MAIN VIEW 1: CLOSED ENVELOPE STAGE -->
+    <main id="envelope-stage" class="relative z-10 flex flex-col items-center justify-center px-4 py-12 w-full max-w-lg text-center transition-all duration-700">
+        
+        <!-- Header Hint -->
+        <div class="mb-8 space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs tracking-widest uppercase font-medium">
+                Undangan Eksklusif
+            </span>
+            <h1 class="font-serif-title text-2xl sm:text-3xl text-amber-100 tracking-wide">
+                Malam Tahun Baru 2027
+            </h1>
+            <p class="text-slate-400 text-xs sm:text-sm max-w-xs mx-auto">
+                Sebuah undangan spesial telah tiba untuk Anda. Ketuk segel emas di bawah untuk membuka surat.
+            </p>
+        </div>
 
-  <script>
-    const fields = {
-      guest: "guestLine",
-      body: "bodyText",
-      when: "whenText",
-      where: "whereText",
-      dress: "dressText",
-      note: "noteText"
-    };
+        <!-- Interactive 3D Envelope -->
+        <div class="envelope-wrapper my-4">
+            <div id="envelope" onclick="openEnvelope()" class="envelope-container mx-auto select-none" role="button" tabindex="0" aria-label="Buka Amplop Undangan">
+                
+                <!-- Top Flap -->
+                <div class="flap-top"></div>
+                
+                <!-- Inside Paper Peek -->
+                <div class="letter-peek">
+                    <div class="text-center px-4">
+                        <p class="font-serif-title text-xs tracking-widest text-amber-800 uppercase">Undangan Resmi</p>
+                        <p class="font-serif-body italic text-sm text-slate-700 mt-1">Pesta Tahun Baru 2027</p>
+                    </div>
+                </div>
 
-    const params = new URLSearchParams(location.search);
-    Object.entries(fields).forEach(([key, id]) => {
-      const val = params.get(key);
-      if (val) document.getElementById(id).textContent = val;
-    });
+                <!-- Left, Right, Bottom Flaps -->
+                <div class="flap-left"></div>
+                <div class="flap-right"></div>
+                <div class="flap-bottom">
+                    <!-- Recipient Label on Envelope -->
+                    <div class="absolute bottom-4 left-0 right-0 text-center px-4">
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-amber-400/70 mb-0.5">Kepada Yth.</p>
+                        <p id="envelope-recipient" class="font-serif-body italic text-amber-100 text-sm sm:text-base truncate">
+                            Tamu Undangan Spesial
+                        </p>
+                    </div>
+                </div>
 
-    const envelopeWrap = document.getElementById("envelopeWrap");
-    const letter = document.getElementById("letter");
-    const canvas = document.getElementById("fireworks");
-    const ctx = canvas.getContext("2d");
+                <!-- Gold Wax Seal -->
+                <div class="wax-seal glow-gold">
+                    <span class="font-serif-title font-bold text-amber-950 text-base leading-none tracking-tighter">2027</span>
+                    <span class="text-[8px] uppercase tracking-widest text-amber-950/90 font-bold mt-0.5">BUKA</span>
+                </div>
 
-    function resize() {
-      canvas.width = innerWidth;
-      canvas.height = innerHeight;
-    }
-    addEventListener("resize", resize);
-    resize();
+            </div>
+        </div>
 
-    let particles = [];
-    function spawnFireworks() {
-      const colors = ["#f5d77f", "#d4af5a", "#fff3cc", "#8ec5fc"];
-      for (let b = 0; b < 4; b++) {
-        const cx = canvas.width * (0.2 + Math.random() * 0.6);
-        const cy = canvas.height * (0.2 + Math.random() * 0.35);
-        for (let i = 0; i < 36; i++) {
-          const angle = (Math.PI * 2 * i) / 36;
-          const speed = 2 + Math.random() * 4.5;
-          particles.push({
-            x: cx, y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            color: colors[i % colors.length]
-          });
+        <!-- Tap Instruction -->
+        <button onclick="openEnvelope()" class="mt-8 inline-flex items-center gap-2 text-amber-300/90 hover:text-amber-200 text-xs sm:text-sm tracking-wider uppercase transition-colors group">
+            <span>Klik Amplop untuk Membuka</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+        </button>
+    </main>
+
+    <!-- MAIN VIEW 2: OPENED LETTER PAPER STAGE -->
+    <section id="letter-stage" class="hidden relative z-20 w-full max-w-2xl px-4 py-12 sm:py-16">
+        <div class="letter-paper rounded-2xl p-3 sm:p-5 animate-letter-reveal">
+            <div class="gold-border-frame rounded-xl p-6 sm:p-10 md:p-12 text-center">
+                
+                <!-- Top Ornamental Header -->
+                <div class="flex flex-col items-center justify-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-600/30 flex items-center justify-center text-amber-700 mb-3">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-[11px] sm:text-xs font-semibold tracking-[0.3em] text-amber-800 uppercase">
+                        Undangan Perayaan Malam Tahun Baru
+                    </p>
+                    <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-amber-600/60 to-transparent my-3"></div>
+                </div>
+
+                <!-- Event Main Title -->
+                <h2 id="display-event-name" class="font-serif-title text-2xl sm:text-4xl font-bold text-slate-900 tracking-wide leading-tight mb-6">
+                    You’re invited to Simwon’s New Year’s party.
+                </h2>
+
+                <!-- Greeting & Opening Paragraph -->
+                <div class="max-w-lg mx-auto text-slate-700 text-sm sm:text-base leading-relaxed space-y-3 mb-8 font-serif-body">
+                    <p>
+                        Kepada Yth. <span id="display-guest" class="font-semibold text-slate-900 underline decoration-amber-500/50 underline-offset-4">Tamu Undangan Spesial</span>,
+                    </p>
+                    <p id="display-opening">
+                        Dengan penuh sukacita, kami mengundang Anda untuk hadir merayakan malam pergantian tahun yang penuh kehangatan, kebersamaan, dan harapan baru menyongsong tahun 2027.
+                    </p>
+                </div>
+
+                <!-- Event Details Grid -->
+                <div class="bg-amber-900/[0.04] border border-amber-700/20 rounded-xl p-5 sm:p-6 mb-2 text-left grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    
+                    <!-- Date -->
+                    <div class="flex items-start gap-3.5">
+                        <div class="p-2.5 rounded-lg bg-amber-600/10 text-amber-800 shrink-0 mt-0.5">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-amber-800/80 font-semibold">Hari & Tanggal</p>
+                            <p id="display-date" class="font-serif-body font-semibold text-slate-900 text-sm sm:text-base mt-0.5">
+                                Kamis, 31 Desember 2026
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="flex items-start gap-3.5">
+                        <div class="p-2.5 rounded-lg bg-amber-600/10 text-amber-800 shrink-0 mt-0.5">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-[11px] uppercase tracking-wider text-amber-800/80 font-semibold">Lokasi Acara</p>
+                            <p id="display-location" class="font-serif-body font-semibold text-slate-900 text-sm sm:text-base mt-0.5">
+                                rumah axel
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Dress Code -->
+                    <div class="flex items-start gap-3.5 sm:col-span-2 pt-3 border-t border-amber-700/15">
+                        <div class="p-2.5 rounded-lg bg-amber-600/10 text-amber-800 shrink-0 mt-0.5">
+                            <i data-lucide="shirt" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-amber-800/80 font-semibold">Dress Code</p>
+                            <p id="display-dresscode" class="font-serif-body font-medium text-slate-900 text-sm mt-0.5">
+                                santai bebas
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL: EDIT INVITATION DETAILS -->
+    <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-amber-500/30 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl text-slate-100">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-serif-title text-lg font-bold text-amber-100">Sesuaikan Undangan</h3>
+                </div>
+                <button onclick="closeEditorModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="edit-form" onsubmit="saveInvitationEdits(event)" class="space-y-4 mt-4 text-sm">
+                <div>
+                    <label class="block text-xs text-amber-200/80 mb-1">Nama Acara</label>
+                    <input type="text" id="input-event-name" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-amber-200/80 mb-1">Nama Tamu (Amplop & Surat)</label>
+                    <input type="text" id="input-guest" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-amber-200/80 mb-1">Hari & Tanggal</label>
+                    <input type="text" id="input-date" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-amber-200/80 mb-1">Nama Lokasi / Tempat</label>
+                    <input type="text" id="input-location" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-amber-200/80 mb-1">Dress Code</label>
+                    <input type="text" id="input-dresscode" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-amber-200/80 mb-1">Kalimat Pembuka</label>
+                    <textarea id="input-opening" rows="2" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white"></textarea>
+                </div>
+                <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                    <button type="button" onclick="copyShareableLink()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-medium transition-colors">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                        <span>Salin Tautan Undangan</span>
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeEditorModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors shadow-lg">
+                            Simpan Perubahan
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hidden textarea for safe clipboard copying -->
+    <textarea id="clipboard-helper" class="fixed -top-96 left-0 opacity-0 pointer-events-none"></textarea>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Default Invitation Data (New Year 2027)
+        const defaultData = {
+            eventName: "You’re invited to Simwon’s New Year’s party.",
+            guest: "Tamu Undangan Spesial",
+            date: "Kamis, 31 Desember 2026",
+            location: "rumah axel",
+            dresscode: "santai bebas",
+            opening: "geloo kaapn lagi simwon ada party"
+        };
+
+        let invitationData = { ...defaultData };
+        let isEnvelopeOpened = false;
+
+        // Load data from URL parameters if shared via link, or localStorage
+        function loadInvitationData() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.has('data')) {
+                    const decoded = JSON.parse(decodeURIComponent(atob(urlParams.get('data'))));
+                    invitationData = { ...defaultData, ...decoded };
+                } else {
+                    const saved = localStorage.getItem('nye_2027_invitation');
+                    if (saved) {
+                        invitationData = { ...defaultData, ...JSON.parse(saved) };
+                    }
+                }
+                // Check if specific guest name is passed via ?to=Name
+                if (urlParams.has('to') && urlParams.get('to').trim() !== '') {
+                    invitationData.guest = urlParams.get('to').trim();
+                }
+            } catch (e) {
+                console.warn("Menggunakan data undangan standar:", e);
+            }
+            renderInvitationData();
         }
-      }
-    }
 
-    function tick() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => p.alpha > 0.02);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.06;
-        p.alpha *= 0.965;
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    }
-    tick();
+        // Render Data to UI
+        function renderInvitationData() {
+            document.getElementById('envelope-recipient').textContent = invitationData.guest;
+            document.getElementById('display-event-name').textContent = invitationData.eventName;
+            document.getElementById('display-guest').textContent = invitationData.guest;
+            document.getElementById('display-date').textContent = invitationData.date;
+            document.getElementById('display-location').textContent = invitationData.location;
+            document.getElementById('display-dresscode').textContent = invitationData.dresscode;
+            document.getElementById('display-opening').textContent = invitationData.opening;
+        }
 
-    envelopeWrap.addEventListener("click", () => {
-      envelopeWrap.classList.add("opening");
-      spawnFireworks();
-      setTimeout(() => {
-        envelopeWrap.classList.add("hidden");
-        letter.classList.add("show");
-      }, 420);
-    });
+        // Open Envelope Animation & Transition to Full Letter
+        function openEnvelope() {
+            if (isEnvelopeOpened) return;
+            isEnvelopeOpened = true;
 
-    const dialog = document.getElementById("editDialog");
-    document.getElementById("editBtn").addEventListener("click", () => {
-      document.getElementById("fGuest").value = document.getElementById("guestLine").textContent;
-      document.getElementById("fBody").value = document.getElementById("bodyText").textContent.trim();
-      document.getElementById("fWhen").value = document.getElementById("whenText").textContent;
-      document.getElementById("fWhere").value = document.getElementById("whereText").textContent;
-      document.getElementById("fDress").value = document.getElementById("dressText").textContent;
-      document.getElementById("fNote").value = document.getElementById("noteText").textContent;
-      dialog.showModal();
-    });
+            const envelope = document.getElementById('envelope');
+            const envelopeStage = document.getElementById('envelope-stage');
+            const letterStage = document.getElementById('letter-stage');
+            const btnCloseLetter = document.getElementById('btn-close-letter');
 
-    document.getElementById("closeDialogBtn").addEventListener("click", () => dialog.close());
+            // 1. Trigger flap opening & paper peeking
+            envelope.classList.add('opened');
 
-    document.getElementById("editForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      document.getElementById("guestLine").textContent = document.getElementById("fGuest").value || "Buat kamu";
-      document.getElementById("bodyText").textContent = document.getElementById("fBody").value;
-      document.getElementById("whenText").textContent = document.getElementById("fWhen").value;
-      document.getElementById("whereText").textContent = document.getElementById("fWhere").value;
-      document.getElementById("dressText").textContent = document.getElementById("fDress").value;
-      document.getElementById("noteText").textContent = document.getElementById("fNote").value;
-      dialog.close();
-    });
+            // 2. Fire celebratory golden confetti
+            triggerFireworks();
 
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      const url = new URL(location.href);
-      url.searchParams.set("guest", document.getElementById("fGuest").value);
-      url.searchParams.set("body", document.getElementById("fBody").value);
-      url.searchParams.set("when", document.getElementById("fWhen").value);
-      url.searchParams.set("where", document.getElementById("fWhere").value);
-      url.searchParams.set("dress", document.getElementById("fDress").value);
-      url.searchParams.set("note", document.getElementById("fNote").value);
-      await navigator.clipboard.writeText(url.toString());
-      alert("Tautan undangan disalin.");
-    });
-  </script>
+            // 3. Smoothly transition from Envelope to Full Letter Paper
+            setTimeout(() => {
+                envelopeStage.style.opacity = '0';
+                envelopeStage.style.transform = 'scale(0.95) translateY(-20px)';
+                
+                setTimeout(() => {
+                    envelopeStage.classList.add('hidden');
+                    letterStage.classList.remove('hidden');
+                    btnCloseLetter.classList.remove('hidden');
+                    btnCloseLetter.classList.add('flex');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 450);
+            }, 850);
+        }
+
+        // Close Letter and Return to Envelope
+        function closeLetter() {
+            isEnvelopeOpened = false;
+            const envelope = document.getElementById('envelope');
+            const envelopeStage = document.getElementById('envelope-stage');
+            const letterStage = document.getElementById('letter-stage');
+            const btnCloseLetter = document.getElementById('btn-close-letter');
+
+            letterStage.classList.add('hidden');
+            btnCloseLetter.classList.add('hidden');
+            btnCloseLetter.classList.remove('flex');
+
+            envelope.classList.remove('opened');
+            envelopeStage.classList.remove('hidden');
+            
+            // Allow browser reflow before restoring opacity
+            requestAnimationFrame(() => {
+                envelopeStage.style.opacity = '1';
+                envelopeStage.style.transform = 'scale(1) translateY(0)';
+            });
+        }
+
+        // Gold & Warm Fireworks Confetti Effect
+        function triggerFireworks() {
+            if (typeof confetti !== 'function') return;
+
+            const colors = ['#d4af37', '#f3e5ab', '#ffffff', '#fbbf24', '#b45309'];
+            
+            // Center burst
+            confetti({
+                particleCount: 70,
+                spread: 80,
+                origin: { y: 0.55 },
+                colors: colors,
+                disableForReducedMotion: true
+            });
+
+            // Side sparkles
+            setTimeout(() => {
+                confetti({
+                    particleCount: 40,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0.1, y: 0.6 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 40,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 0.9, y: 0.6 },
+                    colors: colors
+                });
+            }, 250);
+        }
+
+        // Editor Modal Functions
+        function openEditorModal() {
+            document.getElementById('input-event-name').value = invitationData.eventName;
+            document.getElementById('input-guest').value = invitationData.guest;
+            document.getElementById('input-date').value = invitationData.date;
+            document.getElementById('input-location').value = invitationData.location;
+            document.getElementById('input-dresscode').value = invitationData.dresscode;
+            document.getElementById('input-opening').value = invitationData.opening;
+
+            const modal = document.getElementById('editor-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditorModal() {
+            const modal = document.getElementById('editor-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveInvitationEdits(e) {
+            e.preventDefault();
+            invitationData = {
+                eventName: document.getElementById('input-event-name').value.trim() || defaultData.eventName,
+                guest: document.getElementById('input-guest').value.trim() || defaultData.guest,
+                date: document.getElementById('input-date').value.trim() || defaultData.date,
+                location: document.getElementById('input-location').value.trim() || defaultData.location,
+                dresscode: document.getElementById('input-dresscode').value.trim(),
+                opening: document.getElementById('input-opening').value.trim()
+            };
+
+            try {
+                localStorage.setItem('nye_2027_invitation', JSON.stringify(invitationData));
+            } catch (err) {
+                console.warn("Tidak dapat menyimpan ke localStorage", err);
+            }
+
+            renderInvitationData();
+            closeEditorModal();
+            showToast("Perubahan undangan berhasil disimpan!");
+        }
+
+        // Generate Shareable URL with Encoded Custom Data
+        function generateShareUrl() {
+            try {
+                const encoded = btoa(encodeURIComponent(JSON.stringify(invitationData)));
+                const url = new URL(window.location.href.split('?')[0]);
+                url.searchParams.set('data', encoded);
+                return url.toString();
+            } catch (e) {
+                return window.location.href;
+            }
+        }
+
+        function copyShareableLink() {
+            const shareUrl = generateShareUrl();
+            copyToClipboard(shareUrl, "Tautan undangan siap dibagikan telah disalin!");
+        }
+
+        // Safe Clipboard Helper using execCommand
+        function copyToClipboard(text, successMessage) {
+            const helper = document.getElementById('clipboard-helper');
+            helper.value = text;
+            helper.select();
+            helper.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast("Gagal menyalin teks. Silakan salin manual.");
+            }
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        // Basic HTML Sanitizer
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // Keyboard support for opening envelope
+        document.getElementById('envelope').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', loadInvitationData);
+    </script>
 </body>
 </html>
